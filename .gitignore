@@ -1,0 +1,27 @@
+cat > .gitignore << 'EOF'
+# Java / Maven / Gradle
+target/
+build/
+*.class
+*.jar
+.gradle/
+
+# Node / React
+node_modules/
+frontend/build/
+frontend/dist/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Secrets and env files
+.env
+.env.*
+application-local.properties
+
+# OS
+.DS_Store
+Thumbs.db
+EOF

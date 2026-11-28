@@ -1,0 +1,95 @@
+/* Watch party: theatre, lobby, chat. Reuses the app tokens (--panel, --line, --purple ...). */
+.party-nav{padding:9px 14px}
+.small{padding:8px 12px;font-size:11px}
+.danger{border-color:#7a3a44;color:#ffb3b9}
+
+/* lobby */
+.lobby{position:relative;width:min(440px,100%);display:flex;flex-direction:column;gap:16px;padding:30px;border:1px solid #39364b;border-radius:16px;background:#10111b;box-shadow:0 25px 90px #000b}
+.lobby h2{font-family:'Space Grotesk',sans-serif;font-size:28px;letter-spacing:-.04em;margin:0}
+.lobby .eyebrow{margin:0}
+.lobby-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:10px;background:#0b0c14;border:1px solid var(--line)}
+.lobby-tabs button{border:0;background:none;padding:9px;border-radius:7px;color:#9a9aae;font-weight:600;font-size:12px}
+.lobby-tabs button.on{background:#2a2141;color:#eadfff}
+.avatar-grid{display:flex;gap:8px;flex-wrap:wrap}
+.avatar-grid button{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:#171827;font-size:24px;line-height:1}
+.avatar-grid button.on{border-color:#9b7bff;background:#2a2141;box-shadow:0 0 0 3px #9b7bff33}
+.lobby-movie{margin:0;padding:11px 13px;border-radius:9px;background:#171827;color:#cfcfe0;font-size:12px}
+.code-input{letter-spacing:.35em;font-family:'Space Grotesk',sans-serif;font-size:18px!important;text-align:center;text-transform:uppercase}
+.lobby-error{margin:0;padding:10px 12px;border:1px solid #70464c;border-radius:8px;background:#2a171e;color:#f2c4c8;font-size:11px}
+
+/* theatre */
+.theatre{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% -12%,rgba(124,87,240,.24),transparent 55%),#06070d}
+.theatre-bar{display:flex;align-items:center;gap:14px;padding:12px clamp(14px,3vw,36px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.theatre-title{margin-right:auto;min-width:0}
+.theatre-title .eyebrow{margin:0 0 2px}
+.theatre-title h1{font:700 19px 'Space Grotesk',sans-serif;letter-spacing:-.03em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.code-chip{display:flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid #4b426e;border-radius:9px;background:#1b1530}
+.code-chip span{font-size:9px;letter-spacing:.14em;color:#a99bd6;text-transform:uppercase}
+.code-chip b{font:700 15px 'Space Grotesk',sans-serif;letter-spacing:.22em;color:#fff}
+.code-chip em{font-style:normal;font-size:10px;color:#b49aff}
+.conn{display:flex;align-items:center;gap:7px;font-size:11px;color:#9a9aae}
+.conn i{width:7px;height:7px;border-radius:50%;background:#777}
+.conn-live{color:#8be0c4}.conn-live i{background:#68d7b0;box-shadow:0 0 10px #68d7b0}
+.conn-offline i,.conn-connecting i{background:#e6b35c;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.theatre-body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;padding:20px clamp(14px,3vw,36px) 28px;align-items:start}
+.stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:1px solid #2c2a40;box-shadow:0 30px 90px -25px rgba(124,87,240,.5)}
+.stage:fullscreen{border-radius:0;border:0}
+.party-video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000}
+.stage-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(5,6,12,.62);color:#e9e3ff;font-size:13px;border:0;pointer-events:none}
+.stage-overlay.tap{pointer-events:auto;font-size:16px;font-weight:700;background:rgba(5,6,12,.78)}
+.stage-overlay.countdown strong{font:700 clamp(70px,14vw,140px)/1 'Space Grotesk',sans-serif;color:#fff;text-shadow:0 0 40px #9b7bff}
+.spinner{width:22px;height:22px;border-radius:50%;border:3px solid #ffffff33;border-top-color:#b49aff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.start-show{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 22px;border-radius:12px;border:1px solid #a58bff;background:linear-gradient(115deg,#a98cff,#754ce9);color:#fff;font-weight:700;box-shadow:0 10px 40px #754ce966}
+.guest-controls{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+.guest-controls button{width:38px;height:38px;border-radius:10px;border:1px solid #ffffff2a;background:#0d0e18cc;font-size:16px;color:#fff}
+.party-error{padding:24px;color:#f3c1c7;position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.enter-gate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;background:radial-gradient(ellipse at center,#241a45,#07070e 70%)}
+.enter-gate h2{font:700 clamp(24px,4vw,38px) 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:0}
+.enter-gate p{max-width:420px;color:#b4b4c8;font-size:13px;margin:0 0 8px}
+.reaction-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.float-emoji{position:absolute;bottom:9%;font-size:38px;display:flex;flex-direction:column;align-items:center;animation:floatUp 2.7s ease-out forwards}
+.float-emoji small{font-size:10px;color:#e9e3ff;background:#0d0e18b0;padding:1px 7px;border-radius:9px;margin-top:2px}
+@keyframes floatUp{0%{transform:translateY(0) scale(.6);opacity:0}12%{opacity:1;transform:translateY(-12px) scale(1)}100%{transform:translateY(-260px) scale(1.15);opacity:0}}
+.reaction-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.reaction-bar>button:not(.ready-btn){width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#141524;font-size:21px;transition:transform .15s}
+.reaction-bar>button:not(.ready-btn):hover{transform:translateY(-3px) scale(1.08);border-color:#7559cb}
+.ready-btn{margin-left:auto;padding:10px 16px;border-radius:10px;border:1px solid #514477;background:#1b1530;color:#d3c6ff;font-weight:700;font-size:12px}
+.ready-btn.on{background:#16332c;border-color:#3f8f76;color:#8be0c4}
+.seats{display:flex;justify-content:center;gap:clamp(8px,2.2vw,26px);list-style:none;margin:20px 0 0;padding:20px 8px 6px;border-top:1px dashed #2c2a40}
+.seat{display:flex;flex-direction:column;align-items:center;gap:6px;width:84px;position:relative}
+.seat:nth-child(1),.seat:nth-child(5){margin-top:16px}.seat:nth-child(2),.seat:nth-child(4){margin-top:6px}
+.seat-avatar{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:linear-gradient(145deg,#2a2141,#171827);border:2px solid #4b426e}
+.seat.me .seat-avatar{border-color:#b49aff;box-shadow:0 0 18px #9b7bff66}
+.seat.away{opacity:.45}
+.seat.empty .seat-avatar{border:2px dashed #34344a;background:none;color:#4b4b64;font-size:22px}
+.seat-name{font-size:10px;color:#cfcfe0;max-width:84px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seat.empty .seat-name{color:#5a5a72}
+.crown,.tick{position:absolute;right:-4px;top:-4px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700}
+.crown{background:#e6b35c;color:#2a1c00}.tick{background:#3f8f76;color:#fff}
+.kick{position:absolute;top:60px;left:50%;transform:translateX(-50%);display:none;border:1px solid #7a3a44;background:#2a171e;color:#ffb3b9;border-radius:6px;font-size:9px;padding:3px 7px;white-space:nowrap;z-index:2}
+.seat:hover .kick,.seat:focus-within .kick{display:block}
+
+/* chat */
+.chat{display:flex;flex-direction:column;height:min(680px,calc(100vh - 150px));min-height:420px;border:1px solid var(--line);border-radius:12px;background:#0d0e17}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-bottom:1px solid var(--line);font:700 14px 'Space Grotesk',sans-serif}
+.chat-head span{font:400 10px 'DM Sans',sans-serif;color:#8a8ba0}
+.chat-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:11px}
+.chat-empty{margin:auto;color:#6d6e84;font-size:12px;text-align:center}
+.chat-system{margin:0;text-align:center;font-size:10px;color:#8e8fa6}
+.chat-msg{display:flex;gap:9px;align-items:flex-start}
+.chat-avatar{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:#1c1a2e;font-size:16px}
+.chat-msg strong{font-size:10px;color:#b49aff}
+.chat-msg.mine strong{color:#8be0c4}
+.chat-msg p{margin:1px 0 0;font-size:12px;color:#e7e6f2;overflow-wrap:anywhere;white-space:pre-wrap}
+.chat-notice{margin:0 12px 8px;padding:7px 10px;border-radius:7px;background:#2a171e;color:#f2c4c8;font-size:10px}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0;border:1px solid #303044;background:#0b0c14;border-radius:9px;padding:10px 12px;font-size:12px}
+.party-ended{width:min(380px,100%);text-align:center;padding:30px;border:1px solid #39364b;border-radius:16px;background:#10111b}
+.party-ended h2{font:700 22px 'Space Grotesk',sans-serif;margin:0 0 6px}
+.party-ended p{color:#a7a7bb;font-size:12px;margin:0 0 18px}
+
+@media(max-width:960px){.theatre-body{grid-template-columns:1fr}.chat{height:420px}.theatre-title{flex-basis:100%;order:-1}}
+@media(max-width:560px){.seat{width:60px}.seat-avatar{width:44px;height:44px;font-size:22px}.seat-name{max-width:60px}.kick{top:48px}}
+@media(prefers-reduced-motion:reduce){.float-emoji{animation-duration:.01ms}}
