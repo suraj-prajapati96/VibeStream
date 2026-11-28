@@ -170,4 +170,4 @@ A research paper on VibeStream is currently in preparation and has not been publ
 
 ## 📜 License
 
-Add your license here (e.g. MIT), or state that this is an academic project.
+Not Available
